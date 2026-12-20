@@ -29,6 +29,46 @@ DELETE http://localhost:8080/api/v1/products/1                                 -
 ```
 In Postman: Body → raw → JSON.
 
+## Application in action (CRUD use cases)
+All screenshots were taken from Swagger UI (`http://localhost:8080/swagger-ui/index.html`) while the application was running.
+
+### Swagger UI – all endpoints
+![Swagger UI overview](docs/screenshots/01-swagger-overview.png)
+
+### Create – `POST /api/v1/products` → 201 Created
+A new product is saved and returned with its generated id.
+
+![Create product](docs/screenshots/02-create-product.png)
+
+### Read one – `GET /api/v1/products/1` → 200 OK
+![Get product by id](docs/screenshots/03-get-product-by-id.png)
+
+### Read all – `GET /api/v1/products` → 200 OK
+Two more products ("Phone" and "Monitor") were added before this request.
+
+![Get all products](docs/screenshots/04-get-all-products.png)
+
+### Update – `PUT /api/v1/products/2` → 200 OK
+Product 2 is renamed from "Phone" to "Smartphone".
+
+![Update product](docs/screenshots/05-update-product.png)
+
+### Delete – `DELETE /api/v1/products/3` → 204 No Content
+![Delete product](docs/screenshots/06-delete-product.png)
+
+### Error handling – `GET /api/v1/products/3` after deleting it → 404 Not Found
+`ProductExceptionAdvisor` turns `ProductNotFoundException` into a 404 with a clear message.
+
+![Product not found](docs/screenshots/07-product-not-found.png)
+
+### Read all after the changes
+![Get all products after changes](docs/screenshots/08-get-all-after-changes.png)
+
+### Data in the H2 database
+`SELECT * FROM PRODUCTS;` in the H2 console (`http://localhost:8080/console`) shows the same state: product 2 updated and product 3 deleted.
+
+![H2 database](docs/screenshots/09-h2-database.png)
+
 ## Stereotypes used (2.A)
 * `@RestController` on `ProductController` handles HTTP and returns JSON.
 * `@Service` on `ProductService` holds the business logic.
